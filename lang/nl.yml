@@ -1,0 +1,5 @@
+nl:
+  SilverShop\ProductFeed\Meta\Extension\MetaProductCategoryExtension:
+    MetaFeedHeader: 'Meta-catalogus'
+    FBCategory: 'Meta-productcategorie'
+    FBCategoryDesc: 'Gebruikt voor de Meta (Facebook / Instagram) catalogus-feed. Plak de categorie-id of het volledige pad uit de producttaxonomie van Meta. Subcategorieën erven dit, tenzij ze hun eigen categorie instellen.'

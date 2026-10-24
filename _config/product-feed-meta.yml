@@ -1,0 +1,19 @@
+---
+Name: silvershop-product-feed-meta
+After:
+  - '#silvershop'
+  - silvershop-product-feed
+---
+# Register the Meta (Facebook & Instagram) Commerce channel into the product-feed core's registry and enable it
+# (installing this connector means you want the Meta feed). The core stays Meta-agnostic — this is the whole
+# integration.
+SilverShop\ProductFeed\Registry\ChannelFeedRegistry:
+  channels:
+    meta: 'SilverShop\ProductFeed\Meta\MetaChannelFeed'
+  enabled_channels:
+    - meta
+
+# Per-category Meta product-category value (fb_product_category) + parent-chain resolution.
+SilverShop\Page\ProductCategory:
+  extensions:
+    - SilverShop\ProductFeed\Meta\Extension\MetaProductCategoryExtension

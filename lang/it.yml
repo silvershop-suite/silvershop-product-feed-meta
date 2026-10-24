@@ -1,0 +1,5 @@
+it:
+  SilverShop\ProductFeed\Meta\Extension\MetaProductCategoryExtension:
+    MetaFeedHeader: 'Catalogo Meta'
+    FBCategory: 'Categoria di prodotto Meta'
+    FBCategoryDesc: 'Usata per il feed di catalogo Meta (Facebook / Instagram). Incolla l''id della categoria o il percorso completo dalla tassonomia dei prodotti di Meta. Le sottocategorie la ereditano se non ne impostano una propria.'
