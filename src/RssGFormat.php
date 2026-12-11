@@ -122,8 +122,19 @@ class RssGFormat implements FeedFormat
         return str_repeat(self::INDENT, $depth) . '<' . $name . '>' . $this->escape($value) . '</' . $name . '>' . "\n";
     }
 
+    /**
+     * XML-escaped text. XML can't hold every character a product text can have: a control character (a vertical tab
+     * or form feed pasted from a word processor) makes the whole file unreadable for the channel, so it is left out,
+     * and a broken (non UTF-8) character becomes a question mark instead of emptying the whole value.
+     */
     private function escape(string $value): string
     {
+        $value = (string) preg_replace(
+            '/[^\x{9}\x{A}\x{D}\x{20}-\x{D7FF}\x{E000}-\x{FFFD}\x{10000}-\x{10FFFF}]/u',
+            '',
+            mb_scrub($value, 'UTF-8')
+        );
+
         return htmlspecialchars($value, ENT_XML1 | ENT_QUOTES, 'UTF-8');
     }
 }
